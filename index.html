@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f0c">
+  <title>15 điều thú vị về cầu thủ | Thẻ khám phá</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f8f2;
+      --muted: #9aa9a0;
+      --paper: #080f0c;
+      --green: #c7ff43;
+      --line: rgba(226, 255, 239, .15);
+      --cyan: #66e6ff;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% -7%, rgba(27, 149, 108, .22), transparent 31rem),
+        radial-gradient(ellipse at 96% 14%, rgba(69, 108, 255, .16), transparent 28rem),
+        linear-gradient(155deg, #080f0c 0%, #111b17 53%, #080d0c 100%);
+    }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .topbar, .topbar-brand, .topbar-note, .section-heading, .progress-row,
+    .card-top, .card-bottom, .fact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-brand { gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      color: #0b130d;
+      background: var(--green);
+      box-shadow: 0 0 24px rgba(199, 255, 67, .2);
+      font-size: 16px;
+    }
+
+    .topbar-note { gap: 8px; color: var(--muted); font-size: 12px; }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(199, 255, 67, .75);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 32px;
+      padding: 58px 0 36px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(42px, 7vw, 78px);
+      font-weight: 850;
+      letter-spacing: -.075em;
+      line-height: .96;
+    }
+
+    h1 span {
+      display: inline-block;
+      padding: 0 .12em .08em;
+      border-radius: .13em;
+      color: #10180e;
+      background: linear-gradient(105deg, var(--green), #a7ff9a);
+      box-shadow: 0 8px 30px rgba(121, 218, 74, .16);
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-copy {
+      max-width: 430px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .collection-tag {
+      align-self: start;
+      padding: 11px 14px;
+      border: 1px solid rgba(199, 255, 67, .34);
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(199, 255, 67, .06);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .section-heading { margin: 5px 0 17px; }
+    .section-heading h2 { margin: 0; font-size: 14px; font-weight: 800; }
+
+    .reset-button {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .035);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .2s, border-color .2s, box-shadow .2s;
+    }
+
+    .reset-button:hover { border-color: var(--green); background: rgba(199, 255, 67, .08); box-shadow: 0 0 18px rgba(199, 255, 67, .1); }
+    .reset-button:focus-visible, .flip-card:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flip-card {
+      min-width: 0;
+      height: 286px;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      color: inherit;
+      background: transparent;
+      cursor: pointer;
+      perspective: 1000px;
+      text-align: left;
+      filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .28));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-inner {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      transform-style: preserve-3d;
+      transition: transform .62s cubic-bezier(.2, .75, .2, 1);
+    }
+
+    .flip-card.is-flipped .card-inner { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 17px;
+      border: 1px solid rgba(231, 255, 239, .16);
+      border-radius: inherit;
+      box-shadow: inset 0 1px rgba(255, 255, 255, .08);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-front { color: #fff; background: var(--card-color); }
+
+    .card-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      filter: saturate(1.12) contrast(1.04);
+      transition: transform .6s cubic-bezier(.2, .75, .2, 1);
+    }
+
+    .flip-card:hover .card-photo { transform: scale(1.045); }
+
+    .card-front::before {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 10, 8, .36), rgba(4, 10, 8, .04) 34%, rgba(4, 10, 8, .9));
+      content: "";
+      pointer-events: none;
+    }
+
+    .card-front::after {
+      position: absolute;
+      right: -25px;
+      bottom: 38px;
+      width: 135px;
+      height: 135px;
+      border: 1px solid rgba(199, 255, 67, .2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 17px rgba(199, 255, 67, .035), 0 0 0 34px rgba(199, 255, 67, .025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .card-top, .card-bottom, .card-player, .card-country { position: relative; z-index: 1; }
+    .card-top { align-items: flex-start; }
+
+    .card-number {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .card-flag {
+      padding: 7px 8px;
+      border: 1px solid rgba(255, 255, 255, .56);
+      border-radius: 999px;
+      background: rgba(7, 14, 11, .56);
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .08em;
+      line-height: 1;
+    }
+    .card-player { margin: auto 0 4px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 850; letter-spacing: -.06em; line-height: 1; }
+    .card-country { margin: 0; color: rgba(255, 255, 255, .83); font-size: 12px; font-weight: 650; }
+
+    .card-bottom { margin-top: 21px; }
+
+    .flip-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(255, 255, 255, .92);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .flip-icon {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .56);
+      border-radius: 50%;
+      font-size: 14px;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      color: #f7f8f2;
+      background:
+        radial-gradient(circle at 100% 0, rgba(102, 230, 255, .13), transparent 44%),
+        linear-gradient(145deg, #182820, #0d1512 70%);
+    }
+
+    .card-back::before {
+      position: absolute;
+      top: -68px;
+      right: -56px;
+      width: 178px;
+      height: 178px;
+      border: 1px solid rgba(199, 255, 67, .27);
+      border-radius: 50%;
+      box-shadow: 0 0 0 16px rgba(199, 255, 67, .045), 0 0 0 32px rgba(102, 230, 255, .025);
+      content: "";
+    }
+
+    .fact-top { position: relative; z-index: 1; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .11em; }
+    .fact-flag {
+      padding: 6px 7px;
+      border: 1px solid rgba(199, 255, 67, .42);
+      border-radius: 999px;
+      font-size: 9px;
+      letter-spacing: .08em;
+    }
+
+    .fact-text {
+      position: relative;
+      z-index: 1;
+      margin: auto 0;
+      padding: 21px 0;
+      font-size: clamp(17px, 1.8vw, 21px);
+      font-weight: 680;
+      letter-spacing: -.035em;
+      line-height: 1.35;
+    }
+
+    .fact-footer {
+      position: relative;
+      z-index: 1;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+      color: rgba(255, 255, 255, .68);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .progress-row { gap: 16px; margin-top: 24px; }
+
+    .progress-track {
+      flex: 1;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: rgba(231, 255, 239, .13);
+    }
+
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green), var(--cyan)); box-shadow: 0 0 12px rgba(199, 255, 67, .45); transition: width .3s ease; }
+    .progress-label { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+    .photo-credits {
+      margin-top: 20px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .025);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .photo-credits summary { color: var(--green); cursor: pointer; font-weight: 750; }
+    .photo-credits ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 14px 0 2px; padding-left: 18px; }
+    .photo-credits a { color: inherit; text-underline-offset: 2px; }
+    .photo-credits a:hover { color: var(--cyan); }
+
+    @media (max-width: 900px) {
+      .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 32px, 460px); padding-top: 19px; }
+      .topbar { padding-bottom: 16px; }
+      .topbar-note { font-size: 0; }
+      .hero { grid-template-columns: 1fr; gap: 18px; padding: 40px 0 28px; }
+      .hero-copy { margin-top: 16px; font-size: 14px; }
+      .collection-tag { grid-row: 1; justify-self: start; padding: 8px 11px; font-size: 10px; }
+      .hero-copy-wrap { grid-row: 2; }
+      h1 { font-size: clamp(43px, 13vw, 66px); }
+      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .flip-card { height: 255px; }
+      .card-face { padding: 14px; }
+      .card-player { font-size: clamp(22px, 6vw, 29px); }
+      .fact-text { font-size: clamp(15px, 4vw, 19px); }
+      .flip-hint { font-size: 9px; }
+      .photo-credits ul { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 370px) {
+      .flip-card { height: 230px; }
+      .card-face { padding: 12px; }
+      .card-bottom { margin-top: 14px; }
+      .flip-hint { gap: 4px; font-size: 8px; letter-spacing: .04em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="topbar-brand"><span class="brand-mark" aria-hidden="true">✳</span> THẺ KHÁM PHÁ</div>
+      <div class="topbar-note"><span class="status-dot" aria-hidden="true"></span> Chạm vào thẻ để mở bí mật</div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy-wrap">
+        <p class="eyebrow">Huyền thoại sân cỏ · 02 châu lục</p>
+        <h1 id="page-title">15 điều thú vị<br>về <span>cầu thủ</span></h1>
+        <p class="hero-copy">Từ những huyền thoại châu Âu đến các nghệ sĩ Nam Mỹ — gặp 15 ngôi sao qua ảnh thời đỉnh cao và chuyện ít người biết. Chọn thẻ, lật lên khám phá!</p>
+      </div>
+      <div class="collection-tag">15 CẦU THỦ <span aria-hidden="true">·</span> 2 CHÂU LỤC</div>
+    </section>
+
+    <section aria-labelledby="cards-title">
+      <div class="section-heading">
+        <h2 id="cards-title">Chọn một tấm thẻ để khám phá</h2>
+        <button class="reset-button" id="reset-button" type="button">Lật lại từ đầu ↺</button>
+      </div>
+      <div class="card-grid" id="card-grid"></div>
+      <div class="progress-row">
+        <div class="progress-track" role="progressbar" aria-label="Thẻ đã khám phá" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label" aria-live="polite">Đã khám phá 0 / 15</span>
+      </div>
+      <details class="photo-credits">
+        <summary>Nguồn và ghi công ảnh</summary>
+        <ul id="photo-credits-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const players = [
+      { name: "Cristiano Ronaldo", country: "Bồ Đào Nha", flag: "PT", peak: "2017", color: "#efb18f", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Cristiano_Ronaldo_2017.jpg/330px-Cristiano_Ronaldo_2017.jpg", source: "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_2017.jpg", credit: "Dmitry Sadovnikov", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fact: "Tên đệm “Ronaldo” được cha anh đặt theo tên cựu Tổng thống Mỹ Ronald Reagan." },
+      { name: "Zinedine Zidane", country: "Pháp", flag: "FR", peak: "2006", color: "#d0b8ed", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Zinedine_zidane_wcf_2006.jpg/330px-Zinedine_zidane_wcf_2006.jpg", source: "https://commons.wikimedia.org/wiki/File:Zinedine_zidane_wcf_2006.jpg", credit: "David Ruddell", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", fact: "Trong chung kết World Cup 2006, Zidane ghi bàn bằng cú sút penalty kiểu panenka." },
+      { name: "Steven Gerrard", country: "Anh", flag: "GB", peak: "2005", color: "#b9d8ee", photo: "https://upload.wikimedia.org/wikipedia/commons/0/0a/Liverpool_footballer_Steven_Gerrard.jpg", source: "https://commons.wikimedia.org/wiki/File:Liverpool_footballer_Steven_Gerrard.jpg", credit: "Phillip Chambers", license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/", fact: "Gerrard ghi bàn mở màn cho Liverpool trong màn ngược dòng lịch sử ở chung kết Champions League 2005." },
+      { name: "Andrés Iniesta", country: "Tây Ban Nha", flag: "ES", peak: "2011", color: "#edc2cf", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Andr%C3%A9s_Iniesta_2011.jpg/330px-Andr%C3%A9s_Iniesta_2011.jpg", source: "https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Iniesta_2011.jpg", credit: "Christopher Johnson", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", fact: "Bàn thắng trong hiệp phụ trận chung kết World Cup 2010 giúp Tây Ban Nha lần đầu vô địch." },
+      { name: "Luka Modrić", country: "Croatia", flag: "HR", peak: "2018", color: "#edc2cf", photo: "https://upload.wikimedia.org/wikipedia/commons/d/db/Luka_Modric_2018.png", source: "https://commons.wikimedia.org/wiki/File:Luka_Modric_2018.png", credit: "Anton Zaytsev", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fact: "Năm 2018, Modrić trở thành cầu thủ Croatia đầu tiên giành Quả bóng vàng." },
+      { name: "Erling Haaland", country: "Na Uy", flag: "NO", peak: "2023", color: "#b8c5ed", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Erling_Haaland_2023.jpg/330px-Erling_Haaland_2023.jpg", source: "https://commons.wikimedia.org/wiki/File:Erling_Haaland_2023.jpg", credit: "Jacek Stanislawek", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fact: "Năm 2019, Haaland ghi 9 bàn trong một trận đấu tại World Cup U-20." },
+      { name: "Zlatan Ibrahimović", country: "Thụy Điển", flag: "SE", peak: "2015", color: "#f0d47a", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Zlatan_Ibrahimovic%2C_1_August_2015.jpg/330px-Zlatan_Ibrahimovic%2C_1_August_2015.jpg", source: "https://commons.wikimedia.org/wiki/File:Zlatan_Ibrahimovic,_1_August_2015.jpg", credit: "Chaloos", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", fact: "Cú đá xe đạp chổng ngược từ xa của Zlatan vào lưới Anh năm 2012 thắng giải Puskás." },
+      { name: "Arjen Robben", country: "Hà Lan", flag: "NL", peak: "2014", color: "#efb18f", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Arjen_Robben_%2815300557428%29.jpg/330px-Arjen_Robben_%2815300557428%29.jpg", source: "https://commons.wikimedia.org/wiki/File:Arjen_Robben_(15300557428).jpg", credit: "Kathi Rudminat", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", fact: "Robben ghi bàn quyết định ở phút 89, giúp Bayern vô địch Champions League năm 2013." },
+      { name: "Manuel Neuer", country: "Đức", flag: "DE", peak: "2012", color: "#b8c5ed", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Manuel_Neuer_2012_%28cropped%29.jpg/330px-Manuel_Neuer_2012_%28cropped%29.jpg", source: "https://commons.wikimedia.org/wiki/File:Manuel_Neuer_2012_(cropped).jpg", credit: "Michael Kranewitter", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fact: "Neuer giành Găng tay vàng cho thủ môn xuất sắc nhất World Cup 2014." },
+      { name: "Andrea Pirlo", country: "Ý", flag: "IT", peak: "2012", color: "#9fd2bd", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Andrea_Pirlo_BGR-ITA_2012.jpg/330px-Andrea_Pirlo_BGR-ITA_2012.jpg", source: "https://commons.wikimedia.org/wiki/File:Andrea_Pirlo_BGR-ITA_2012.jpg", credit: "Biser Todorov / Mess", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/", fact: "Pirlo thực hiện cú sút penalty panenka lạnh lùng trước tuyển Anh ở Euro 2012." },
+      { name: "Lionel Messi", country: "Argentina", flag: "AR", peak: "2011", color: "#8ec9e8", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Lionel_Messi%2C_2011.jpg/330px-Lionel_Messi%2C_2011.jpg", source: "https://commons.wikimedia.org/wiki/File:Lionel_Messi,_2011.jpg", credit: "Jeroen Bennink", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", fact: "Messi đã giành Quả bóng vàng 8 lần — nhiều hơn bất kỳ cầu thủ nào khác." },
+      { name: "Neymar", country: "Brazil", flag: "BR", peak: "2015", color: "#a9db75", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Neymar_-_FC_Barcelona_-_2015.jpg/330px-Neymar_-_FC_Barcelona_-_2015.jpg", source: "https://commons.wikimedia.org/wiki/File:Neymar_-_FC_Barcelona_-_2015.jpg", credit: "Alex Fau (crop: Danyele)", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", fact: "Neymar cùng Santos vô địch Copa Libertadores năm 2011 — danh hiệu đầu tiên của CLB kể từ năm 1963." },
+      { name: "Ronaldinho", country: "Brazil", flag: "BR", peak: "2006", color: "#e9c278", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ronaldinho-7-5-2006.jpg/330px-Ronaldinho-7-5-2006.jpg", source: "https://commons.wikimedia.org/wiki/File:Ronaldinho-7-5-2006.jpg", credit: "Darz Mol", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fact: "Sau màn trình diễn trước Real Madrid năm 2005, Ronaldinho được chính khán giả sân Bernabéu đứng dậy vỗ tay." },
+      { name: "Diego Maradona", country: "Argentina", flag: "AR", peak: "1986", color: "#8ec9e8", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Diego_Maradona_Argentina_1986_cup_Azteca_Stadium.jpg/330px-Diego_Maradona_Argentina_1986_cup_Azteca_Stadium.jpg", source: "https://commons.wikimedia.org/wiki/File:Diego_Maradona_Argentina_1986_cup_Azteca_Stadium.jpg", credit: "Tác giả không rõ", license: "Public domain (Argentina)", licenseUrl: "https://commons.wikimedia.org/wiki/File:Diego_Maradona_Argentina_1986_cup_Azteca_Stadium.jpg#Licensing", fact: "Trong 4 phút gặp Anh ở World Cup 1986, Maradona ghi bàn “Bàn tay của Chúa” rồi solo ghi “Bàn thắng thế kỷ”." },
+      { name: "Luis Suárez", country: "Uruguay", flag: "UY", peak: "2014", color: "#b7d8f0", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/FIFA_World_Cup_2014_-_Uruguay_2_-_England_1_-_140619-6454-jikatu_%2814282608880%29.jpg/330px-FIFA_World_Cup_2014_-_Uruguay_2_-_England_1_-_140619-6454-jikatu_%2814282608880%29.jpg", source: "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_2014_-_Uruguay_2_-_England_1_-_140619-6454-jikatu_(14282608880).jpg", credit: "Jimmy Baikovicius", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", fact: "Chưa đầy một tháng sau ca phẫu thuật đầu gối, Suárez trở lại World Cup 2014 và ghi cú đúp vào lưới Anh." }
+    ];
+
+    const grid = document.querySelector("#card-grid");
+    const progressLabel = document.querySelector("#progress-label");
+    const progressBar = document.querySelector(".progress-track");
+    const progressFill = document.querySelector("#progress-fill");
+    const creditsList = document.querySelector("#photo-credits-list");
+    const discovered = new Set();
+
+    function updateProgress() {
+      const count = discovered.size;
+      progressLabel.textContent = `Đã khám phá ${count} / ${players.length}`;
+      progressBar.setAttribute("aria-valuemax", String(players.length));
+      progressBar.setAttribute("aria-valuenow", String(count));
+      progressFill.style.width = `${count / players.length * 100}%`;
+    }
+
+    players.forEach((player, index) => {
+      const card = document.createElement("button");
+      card.className = "flip-card";
+      card.type = "button";
+      card.style.setProperty("--card-color", player.color);
+      card.setAttribute("aria-pressed", "false");
+      card.setAttribute("aria-label", `Thẻ ${index + 1}: ${player.name}, ${player.country}. Chạm để lật thẻ.`);
+      card.innerHTML = `
+        <span class="card-inner">
+          <span class="card-face card-front">
+            <img class="card-photo" src="${player.photo}" alt="${player.name}" loading="lazy" decoding="async">
+            <span class="card-top"><span class="card-number">THẺ ${String(index + 1).padStart(2, "0")} · ${player.peak}</span><span class="card-flag" aria-hidden="true">${player.flag}</span></span>
+            <span class="card-player">${player.name}</span>
+            <span class="card-country">${player.country}</span>
+            <span class="card-bottom"><span class="flip-hint">Chạm để lật <span class="flip-icon" aria-hidden="true">↗</span></span></span>
+          </span>
+          <span class="card-face card-back" aria-hidden="true">
+            <span class="fact-top"><span>BẬT MÍ ${String(index + 1).padStart(2, "0")}</span><span class="fact-flag">${player.flag}</span></span>
+            <span class="fact-text">${player.fact}</span>
+            <span class="fact-footer">${player.name} · ${player.country}</span>
+          </span>
+        </span>`;
+
+      card.addEventListener("click", () => {
+        const flipped = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-pressed", String(flipped));
+        card.setAttribute("aria-label", `${player.name}, ${player.country}. ${flipped ? player.fact : "Chạm để lật thẻ."}`);
+        card.querySelector(".card-back").setAttribute("aria-hidden", String(!flipped));
+        card.querySelector(".card-front").setAttribute("aria-hidden", String(flipped));
+        if (flipped) discovered.add(index);
+        updateProgress();
+      });
+
+      grid.append(card);
+
+      const credit = document.createElement("li");
+      const sourceLink = document.createElement("a");
+      sourceLink.href = player.source;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noreferrer";
+      sourceLink.textContent = `${player.name} — ${player.credit}`;
+      const licenseLink = document.createElement("a");
+      licenseLink.href = player.licenseUrl;
+      licenseLink.target = "_blank";
+      licenseLink.rel = "noreferrer";
+      licenseLink.textContent = player.license;
+      credit.append(sourceLink, document.createTextNode(" · "), licenseLink);
+      creditsList.append(credit);
+    });
+
+    document.querySelector("#reset-button").addEventListener("click", () => {
+      grid.querySelectorAll(".flip-card").forEach((card, index) => {
+        const player = players[index];
+        card.classList.remove("is-flipped");
+        card.setAttribute("aria-pressed", "false");
+        card.setAttribute("aria-label", `Thẻ ${index + 1}: ${player.name}, ${player.country}. Chạm để lật thẻ.`);
+        card.querySelector(".card-back").setAttribute("aria-hidden", "true");
+        card.querySelector(".card-front").setAttribute("aria-hidden", "false");
+      });
+      discovered.clear();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
