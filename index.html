@@ -357,7 +357,12 @@
     }
 
     .photo-credits summary { color: var(--green); cursor: pointer; font-weight: 750; }
-    .photo-credits ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 14px 0 2px; padding-left: 18px; }
+    .credits-table-wrap { margin-top: 14px; overflow-x: auto; }
+    .credits-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    .credits-table th, .credits-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .credits-table th { color: var(--green); font-weight: 700; white-space: nowrap; }
+    .credits-table td:first-child { color: var(--muted); text-align: center; white-space: nowrap; }
+    .credits-table td:nth-child(2) { color: var(--ink); font-weight: 600; white-space: nowrap; }
     .photo-credits a { color: inherit; text-underline-offset: 2px; }
     .photo-credits a:hover { color: var(--cyan); }
 
@@ -423,9 +428,22 @@
         </div>
         <span class="progress-label" id="progress-label" aria-live="polite">Đã khám phá 0 / 15</span>
       </div>
-      <details class="photo-credits">
-        <summary>Nguồn và ghi công ảnh</summary>
-        <ul id="photo-credits-list"></ul>
+      <details class="photo-credits" open>
+        <summary>Bảng nguồn &amp; ghi công ảnh</summary>
+        <div class="credits-table-wrap">
+          <table class="credits-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Cầu thủ</th>
+                <th>Thông tin thú vị</th>
+                <th>Nguồn ảnh &amp; Tác giả</th>
+                <th>Giấy phép</th>
+              </tr>
+            </thead>
+            <tbody id="photo-credits-list"></tbody>
+          </table>
+        </div>
       </details>
     </section>
   </main>
@@ -499,19 +517,29 @@
 
       grid.append(card);
 
-      const credit = document.createElement("li");
+      const row = document.createElement("tr");
+      const numCell = document.createElement("td");
+      numCell.textContent = String(index + 1);
+      const nameCell = document.createElement("td");
+      nameCell.textContent = player.name;
+      const factCell = document.createElement("td");
+      factCell.textContent = player.fact;
+      const sourceCell = document.createElement("td");
       const sourceLink = document.createElement("a");
       sourceLink.href = player.source;
       sourceLink.target = "_blank";
       sourceLink.rel = "noreferrer";
-      sourceLink.textContent = `${player.name} — ${player.credit}`;
+      sourceLink.textContent = "Wikimedia Commons";
+      sourceCell.append(sourceLink, document.createTextNode(` — ${player.credit}`));
+      const licenseCell = document.createElement("td");
       const licenseLink = document.createElement("a");
       licenseLink.href = player.licenseUrl;
       licenseLink.target = "_blank";
       licenseLink.rel = "noreferrer";
       licenseLink.textContent = player.license;
-      credit.append(sourceLink, document.createTextNode(" · "), licenseLink);
-      creditsList.append(credit);
+      licenseCell.append(licenseLink);
+      row.append(numCell, nameCell, factCell, sourceCell, licenseCell);
+      creditsList.append(row);
     });
 
     document.querySelector("#reset-button").addEventListener("click", () => {
