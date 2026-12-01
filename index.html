@@ -161,7 +161,7 @@
 
     .flip-card {
       min-width: 0;
-      height: 286px;
+      height: 340px;
       padding: 0;
       border: 0;
       border-radius: 14px;
@@ -209,6 +209,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      z-index: 0;
       object-position: center 28%;
       filter: saturate(1.12) contrast(1.04);
       transition: transform .6s cubic-bezier(.2, .75, .2, 1);
@@ -219,7 +220,8 @@
     .card-front::before {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(4, 10, 8, .36), rgba(4, 10, 8, .04) 34%, rgba(4, 10, 8, .9));
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(4, 10, 8, .4), rgba(4, 10, 8, .06) 14%, rgba(4, 10, 8, .78) 36%, rgba(4, 10, 8, .96) 52%);
       content: "";
       pointer-events: none;
     }
@@ -237,7 +239,7 @@
       pointer-events: none;
     }
 
-    .card-top, .card-bottom, .card-player, .card-country { position: relative; z-index: 1; }
+    .card-top, .card-bottom, .card-player, .card-country, .card-question { position: relative; z-index: 1; }
     .card-top { align-items: flex-start; }
 
     .card-number {
@@ -257,10 +259,11 @@
       letter-spacing: .08em;
       line-height: 1;
     }
-    .card-player { margin: auto 0 4px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 850; letter-spacing: -.06em; line-height: 1; }
-    .card-country { margin: 0; color: rgba(255, 255, 255, .83); font-size: 12px; font-weight: 650; }
+    .card-player { margin: auto 0 2px; font-size: clamp(20px, 2vw, 24px); font-weight: 850; letter-spacing: -.05em; line-height: 1; }
+    .card-country { margin: 0; color: rgba(255, 255, 255, .83); font-size: 11px; font-weight: 650; }
+    .card-question { display: block; margin: 12px 0 0; font-size: clamp(16px, 1.5vw, 18px); font-weight: 750; letter-spacing: -.015em; line-height: 1.35; }
 
-    .card-bottom { margin-top: 21px; }
+    .card-bottom { margin-top: 16px; }
 
     .flip-hint {
       display: inline-flex;
@@ -312,15 +315,31 @@
       letter-spacing: .08em;
     }
 
-    .fact-text {
+    .answer-box {
       position: relative;
       z-index: 1;
       margin: auto 0;
       padding: 21px 0;
-      font-size: clamp(17px, 1.8vw, 21px);
-      font-weight: 680;
-      letter-spacing: -.035em;
-      line-height: 1.35;
+    }
+
+    .answer-label { display: block; margin-bottom: 8px; color: var(--cyan); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+
+    .answer-text {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--green);
+      font-size: clamp(22px, 2.3vw, 28px);
+      font-weight: 850;
+      letter-spacing: -.04em;
+      line-height: 1.15;
+    }
+
+    .fact-text {
+      display: block;
+      color: rgba(255, 255, 255, .86);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
     }
 
     .fact-footer {
@@ -380,16 +399,18 @@
       .hero-copy-wrap { grid-row: 2; }
       h1 { font-size: clamp(43px, 13vw, 66px); }
       .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .flip-card { height: 255px; }
+      .flip-card { height: 330px; }
       .card-face { padding: 14px; }
-      .card-player { font-size: clamp(22px, 6vw, 29px); }
-      .fact-text { font-size: clamp(15px, 4vw, 19px); }
+      .card-player { font-size: clamp(18px, 5vw, 22px); }
+      .card-question { font-size: 14px; }
+      .answer-text { font-size: clamp(19px, 5vw, 24px); }
+      .fact-text { font-size: 12px; }
       .flip-hint { font-size: 9px; }
       .photo-credits ul { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 370px) {
-      .flip-card { height: 230px; }
+      .flip-card { height: 360px; }
       .card-face { padding: 12px; }
       .card-bottom { margin-top: 14px; }
       .flip-hint { gap: 4px; font-size: 8px; letter-spacing: .04em; }
@@ -404,7 +425,7 @@
   <main class="page">
     <header class="topbar">
       <div class="topbar-brand"><span class="brand-mark" aria-hidden="true">✳</span> THẺ KHÁM PHÁ</div>
-      <div class="topbar-note"><span class="status-dot" aria-hidden="true"></span> Chạm vào thẻ để mở bí mật</div>
+      <div class="topbar-note"><span class="status-dot" aria-hidden="true"></span> Chạm vào thẻ để xem đáp án</div>
     </header>
 
     <section class="hero" aria-labelledby="page-title">
@@ -467,6 +488,24 @@
       { name: "Luis Suárez", country: "Uruguay", flag: "UY", peak: "2014", color: "#b7d8f0", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/FIFA_World_Cup_2014_-_Uruguay_2_-_England_1_-_140619-6454-jikatu_%2814282608880%29.jpg/330px-FIFA_World_Cup_2014_-_Uruguay_2_-_England_1_-_140619-6454-jikatu_%2814282608880%29.jpg", source: "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_2014_-_Uruguay_2_-_England_1_-_140619-6454-jikatu_(14282608880).jpg", credit: "Jimmy Baikovicius", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", fact: "Chưa đầy một tháng sau ca phẫu thuật đầu gối, Suárez trở lại World Cup 2014 và ghi cú đúp vào lưới Anh." }
     ];
 
+    const quiz = [
+      { question: "Tên đệm “Ronaldo” của anh được đặt theo ai?", answer: "Ronald Reagan" },
+      { question: "Zidane mở tỷ số chung kết World Cup 2006 bằng kiểu penalty nào?", answer: "Panenka" },
+      { question: "Gerrard ghi bàn mở màn cho Liverpool ở chung kết Champions League 2005 trước đội nào?", answer: "AC Milan" },
+      { question: "Iniesta ghi bàn hiệp phụ chung kết World Cup 2010 vào lưới đội nào?", answer: "Hà Lan" },
+      { question: "Năm 2018, Modrić là cầu thủ Croatia đầu tiên giành giải gì?", answer: "Quả bóng vàng" },
+      { question: "Haaland ghi bao nhiêu bàn trong một trận ở World Cup U-20 năm 2019?", answer: "9 bàn" },
+      { question: "Cú đá xe đạp chổng ngược vào lưới Anh năm 2012 giúp Zlatan thắng giải nào?", answer: "Giải Puskás" },
+      { question: "Robben ghi bàn phút 89 ở chung kết Champions League 2013. Bayern thắng đội nào?", answer: "Borussia Dortmund" },
+      { question: "Neuer giành giải thưởng nào ở World Cup 2014?", answer: "Găng tay vàng" },
+      { question: "Pirlo sút penalty kiểu nào trước tuyển Anh ở Euro 2012?", answer: "Panenka" },
+      { question: "Messi đã giành Quả bóng vàng bao nhiêu lần?", answer: "8 lần" },
+      { question: "Santos vô địch Copa Libertadores 2011 cùng Neymar. Lần vô địch trước đó của CLB là năm nào?", answer: "1963" },
+      { question: "Năm 2005, khán giả sân nào đã đứng dậy vỗ tay cho Ronaldinho?", answer: "Santiago Bernabéu" },
+      { question: "Bàn thắng đầu tiên của Maradona vào lưới Anh ở World Cup 1986 có tên gọi gì?", answer: "Bàn tay của Chúa" },
+      { question: "Chưa đầy một tháng sau ca mổ đầu gối, Suárez ghi cú đúp ở World Cup 2014 vào lưới đội nào?", answer: "Anh" }
+    ];
+
     const grid = document.querySelector("#card-grid");
     const progressLabel = document.querySelector("#progress-label");
     const progressBar = document.querySelector(".progress-track");
@@ -482,13 +521,19 @@
       progressFill.style.width = `${count / players.length * 100}%`;
     }
 
+    function frontLabel(player, q, index) {
+      return `Thẻ ${index + 1}: ${player.name}, ${player.country}. Câu hỏi: ${q.question} Chạm để xem đáp án.`;
+    }
+
     players.forEach((player, index) => {
+      const q = quiz[index];
+      const answerText = q.answer;
       const card = document.createElement("button");
       card.className = "flip-card";
       card.type = "button";
       card.style.setProperty("--card-color", player.color);
       card.setAttribute("aria-pressed", "false");
-      card.setAttribute("aria-label", `Thẻ ${index + 1}: ${player.name}, ${player.country}. Chạm để lật thẻ.`);
+      card.setAttribute("aria-label", frontLabel(player, q, index));
       card.innerHTML = `
         <span class="card-inner">
           <span class="card-face card-front">
@@ -496,11 +541,16 @@
             <span class="card-top"><span class="card-number">THẺ ${String(index + 1).padStart(2, "0")} · ${player.peak}</span><span class="card-flag" aria-hidden="true">${player.flag}</span></span>
             <span class="card-player">${player.name}</span>
             <span class="card-country">${player.country}</span>
-            <span class="card-bottom"><span class="flip-hint">Chạm để lật <span class="flip-icon" aria-hidden="true">↗</span></span></span>
+            <span class="card-question">${q.question}</span>
+            <span class="card-bottom"><span class="flip-hint">Chạm để xem đáp án <span class="flip-icon" aria-hidden="true">↗</span></span></span>
           </span>
           <span class="card-face card-back" aria-hidden="true">
-            <span class="fact-top"><span>BẬT MÍ ${String(index + 1).padStart(2, "0")}</span><span class="fact-flag">${player.flag}</span></span>
-            <span class="fact-text">${player.fact}</span>
+            <span class="fact-top"><span>ĐÁP ÁN ${String(index + 1).padStart(2, "0")}</span><span class="fact-flag">${player.flag}</span></span>
+            <span class="answer-box">
+              <span class="answer-label">ĐÁP ÁN ĐÚNG</span>
+              <span class="answer-text">${answerText}</span>
+              <span class="fact-text">${player.fact}</span>
+            </span>
             <span class="fact-footer">${player.name} · ${player.country}</span>
           </span>
         </span>`;
@@ -508,7 +558,7 @@
       card.addEventListener("click", () => {
         const flipped = card.classList.toggle("is-flipped");
         card.setAttribute("aria-pressed", String(flipped));
-        card.setAttribute("aria-label", `${player.name}, ${player.country}. ${flipped ? player.fact : "Chạm để lật thẻ."}`);
+        card.setAttribute("aria-label", flipped ? `${player.name}, ${player.country}. Đáp án: ${answerText}. ${player.fact}` : frontLabel(player, q, index));
         card.querySelector(".card-back").setAttribute("aria-hidden", String(!flipped));
         card.querySelector(".card-front").setAttribute("aria-hidden", String(flipped));
         if (flipped) discovered.add(index);
@@ -547,7 +597,7 @@
         const player = players[index];
         card.classList.remove("is-flipped");
         card.setAttribute("aria-pressed", "false");
-        card.setAttribute("aria-label", `Thẻ ${index + 1}: ${player.name}, ${player.country}. Chạm để lật thẻ.`);
+        card.setAttribute("aria-label", frontLabel(player, quiz[index], index));
         card.querySelector(".card-back").setAttribute("aria-hidden", "true");
         card.querySelector(".card-front").setAttribute("aria-hidden", "false");
       });
